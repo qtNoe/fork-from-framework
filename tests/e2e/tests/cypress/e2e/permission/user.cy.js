@@ -263,6 +263,12 @@ describe('Permission System - User', () => {
         });
     });
 
+    it('should not report a role that another instance of the user removed', () => {
+        requestJson('/user/hasRoleAfterRemoveElsewhere').then((output) => {
+            expect(output).to.deep.equal({"before":true,"after":false});
+        });
+    });
+
     it('should check if a user has a group', () => {
         requestJson('/user/hasGroup').then((output) => {
             expect(output).to.deep.equal({"active":true,"inactiveAssignment":false,"organization":true});

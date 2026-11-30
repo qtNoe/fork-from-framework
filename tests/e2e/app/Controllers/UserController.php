@@ -214,6 +214,21 @@ class UserController extends z_controller {
         ]));
     }
 
+    public function action_hasRoleAfterRemoveElsewhere(Request $req, Response $res): void {
+        $role = Role::byId(104);
+        User::byId(125)->rolesAdd($role);
+
+        // This instance caches the role before another instance removes it
+        $cached = User::byId(125);
+        $before = $cached->hasRole($role);
+        User::byId(125)->rolesRemove($role);
+
+        echo(json_encode([
+            "before" => $before,
+            "after" => $cached->hasRole($role),
+        ]));
+    }
+
     public function action_hasGroup(Request $req, Response $res): void {
         $user = User::byId(300);
 

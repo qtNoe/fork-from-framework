@@ -436,7 +436,7 @@ class User extends AuthenticationEntity {
      */
     public function getRoles(): array {
         // Load roles if not already loaded
-        if(is_null($this->getField("roles"))) $this->setField("roles", Role::byUser($this));
+        if(is_null($this->getField("roles")) || self::$permissionChanged) $this->setField("roles", Role::byUser($this));
 
         return $this->getField("roles");
     }
