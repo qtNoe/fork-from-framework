@@ -54,13 +54,14 @@
                 $versionConstraint .= "-".$this->version->stability;
             }
 
-            // Make the upgrade
-            $this->runCommand(implode(" ", [
+            // Make the upgrade, the converted project does not run on the old framework
+            $upgraded = $this->runCommand(implode(" ", [
                 "composer require",
                 "\"zubzet/framework:$versionConstraint\"",
                 "--with-all-dependencies",
                 "--ignore-platform-reqs",
             ]));
+            if(!$upgraded) $this->abortRequiringUserAction();
         }
     }
 ?>
