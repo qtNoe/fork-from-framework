@@ -30,11 +30,12 @@
             $path = rtrim($path, DIRECTORY_SEPARATOR);
 
             if(!is_dir($path)) {
-                if($this->isOptional || $this->upgrade->dry) {
+                if($this->isOptional) {
                     $this->out->writeln("The target folder <comment>$path</comment> does not exist. Skipping...");
                     return;
                 }
-                throw new \RuntimeException("The target folder '$path' does not exist.");
+                // A dry run did not create the folder an earlier step creates
+                if(!$this->upgrade->dry) throw new \RuntimeException("The target folder '$path' does not exist.");
             }
 
             $path .= DIRECTORY_SEPARATOR . basename($this->fromFile);
