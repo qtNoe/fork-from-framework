@@ -33,7 +33,8 @@
             }
 
             // Look the account up by the submitted login (its email).
-            $user = User::byEmail($req->getPost("name"));
+            $name = $req->getPost("name");
+            $user = is_string($name) ? User::byEmail($name) : null;
 
             // Unknown account: reuse the wrong-password message so the response
             // can't be used to probe which emails are registered.
@@ -52,7 +53,8 @@
             }
 
             // Wrong password: record the attempt so it counts toward the rate limit.
-            if(!$user->verifyPassword($req->getPost("password"))) {
+            $password = $req->getPost("password");
+            if(!is_string($password) || !$user->verifyPassword($password)) {
                 $user->recordLoginTry();
                 return $res->error("Username or password is wrong");
             }

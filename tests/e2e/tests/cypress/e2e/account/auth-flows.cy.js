@@ -271,6 +271,28 @@ describe('Auth flows', () => {
     });
 
     // ---------------------------------------------------------------------
+    describe('action_index - array input', () => {
+        it('answers name[] and password[] as a wrong login instead of failing', () => {
+            const login = (body) => cy.request({
+                method: 'POST',
+                url: '/login',
+                body,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                failOnStatusCode: false,
+            });
+
+            login('name[]=auth_logout%40cypress.test&password=x').then((res) => {
+                expect(res.status).to.eq(200);
+                expect(res.body).to.include('Username or password is wrong');
+            });
+            login('name=auth_logout%40cypress.test&password[]=x').then((res) => {
+                expect(res.status).to.eq(200);
+                expect(res.body).to.include('Username or password is wrong');
+            });
+        });
+    });
+
+    // ---------------------------------------------------------------------
     describe('action_index - rate limiting', () => {
         it('blocks login after configured threshold', () => {
             cy.setConfigSetting('maxLoginTriesPerTimespan', '2');
